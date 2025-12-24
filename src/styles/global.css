@@ -1,0 +1,250 @@
+/* ================= ROOT COLORS ================= */
+:root {
+  --bg-light: #f0f4f8;
+  --bg-dark: #121226;
+  --text-light: #1f2937;
+  --text-dark: #f5f5f5;
+  --primary: #7c3aed;
+  --primary-hover: #5b21b6;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --card-bg-light: #ffffff;
+  --card-bg-dark: #1f1f2e;
+  --border-light: #e5e7eb;
+  --border-dark: #444;
+  --shadow-light: rgba(0,0,0,0.05);
+  --shadow-dark: rgba(0,0,0,0.5);
+}
+
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ================= HEADER (WEBSITE STYLE) ================= */
+header {
+  height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 2rem;
+  background: var(--card-bg-light);
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+body.dark header {
+  background: var(--card-bg-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+header h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary);
+}
+
+/* ================= NAVIGATION (DESKTOP) ================= */
+.nav-tabs {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.nav-tabs a {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--text-light);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+body.dark .nav-tabs a {
+  color: var(--text-dark);
+}
+
+.nav-tabs a.active {
+  color: var(--primary);
+}
+
+.nav-tabs a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--primary);
+}
+
+/* ================= TOGGLE ================= */
+.toggle-btn {
+  justify-self: end;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 650px;
+  margin: 2rem auto;
+  padding: 0 1rem 7rem;
+}
+
+/* ================= INPUT BAR ================= */
+form {
+  display: flex;
+  gap: 0.6rem;
+  background: var(--card-bg-light);
+  padding: 0.6rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px var(--shadow-light);
+  margin-bottom: 1.5rem;
+}
+
+body.dark form {
+  background: var(--card-bg-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: transparent;
+  font-size: 1rem;
+  color: inherit;
+}
+
+button.success {
+  background: var(--success);
+  color: white;
+  border-radius: 10px;
+}
+
+/* ================= TASK LIST ================= */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg-light);
+  padding: 0.9rem 1.1rem;
+  border-radius: 14px;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+body.dark li {
+  background: var(--card-bg-dark);
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+li div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+li input[type="checkbox"] {
+  transform: scale(1.2);
+}
+
+button.danger {
+  background: var(--danger);
+  color: white;
+  border-radius: 10px;
+}
+
+/* ================= STATS ================= */
+.stats {
+  background: var(--card-bg-light);
+  padding: 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px var(--shadow-light);
+}
+
+body.dark .stats {
+  background: var(--card-bg-dark);
+  box-shadow: 0 4px 15px var(--shadow-dark);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 600px) {
+
+  /* Hide top nav, use bottom nav */
+  .nav-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-bg-light);
+    padding: 0.6rem;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+    border-radius: 16px 16px 0 0;
+    z-index: 200;
+  }
+
+  body.dark .nav-tabs {
+    background: var(--card-bg-dark);
+  }
+
+  .nav-tabs a {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Sticky input */
+  form {
+    position: fixed;
+    bottom: 4.5rem;
+    left: 1rem;
+    right: 1rem;
+    z-index: 150;
+    margin: 0;
+  }
+
+  /* Task layout */
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  li button {
+    align-self: flex-end;
+  }
+}
